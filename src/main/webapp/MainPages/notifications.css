@@ -1,0 +1,116 @@
+/* notifications.css - Premium Toast Alerts for Ocean View Resort */
+
+.toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.toast {
+    min-width: 320px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transform: translateX(120%);
+    transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    font-family: 'DM Sans', 'Inter', sans-serif;
+}
+
+.toast.show {
+    transform: translateX(0);
+}
+
+.toast-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.toast-content {
+    flex-grow: 1;
+}
+
+.toast-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: #2B3674;
+    margin-bottom: 2px;
+}
+
+.toast-message {
+    font-size: 13px;
+    color: #707EAE;
+    line-height: 1.4;
+}
+
+.toast-close {
+    cursor: pointer;
+    color: #A3AED0;
+    font-size: 16px;
+    transition: color 0.2s;
+    background: none;
+    border: none;
+    padding: 4px;
+}
+
+.toast-close:hover {
+    color: #2B3674;
+}
+
+/* Toast Variants */
+.toast-success .toast-icon {
+    background: #E6FAF5;
+    color: #05CD99;
+}
+
+.toast-error .toast-icon {
+    background: #FFF5F5;
+    color: #EE5D50;
+}
+
+.toast-info .toast-icon {
+    background: #F4F7FE;
+    color: #4318FF;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        transform: translateX(120%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+}
+
+.toast-fade-out {
+    animation: fadeOut 0.3s forwards;
+}
