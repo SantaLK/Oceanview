@@ -69,6 +69,73 @@ ocean_view_resort/
 - **Reservations**: Navigate to "Add Reservation" to check-in new guests.
 - **Reports**: Visit the "Billing & Reports" section to download or view financial performance.
 
+## 🏗️ System Architecture
+
+The Ocean View Resort Management System follows a classic **Model-View-Controller (MVC)** architectural pattern:
+
+- **View (JSP/CSS/JS)**: Dynamic web pages that handle user interaction and display data.
+- **Controller (Jakarta Servlets)**: The logic layer that processes HTTP requests, communicates with DAOs, and routes to appropriate views.
+- **Model (Plain Old Java Objects - POJOs)**: Representations of system entities (User, Reservation, Room, etc.).
+- **Data Access Layer (DAOs)**: Handles all direct interactions with the MySQL database using JDBC.
+
+```mermaid
+graph TD
+    A[User Browser] -->|HTTP Requests| B[Jakarta Servlets]
+    B -->|Fetch/Update Data| C[DAOs]
+    C -->|SQL Queries| D[(MySQL Database)]
+    B -->|Forward Data| E[JSP Views]
+    E -->|Rendered HTML| A
+```
+
+## ⚙️ Database Initialization
+
+The system uses a MySQL database named `ocean_view_db`.
+
+1. **Create Database**:
+   ```sql
+   CREATE DATABASE ocean_view_db;
+   USE ocean_view_db;
+   ```
+2. **Setup Tables**: Run the initialization scripts found in the `resources/sql` (if provided) or manually create tables for `users`, `reservations`, `guests`, and `room_types`.
+3. **Configure Connection**:
+   - Open `src/main/java/Utils/DBConnection.java`.
+   - Update the `URL`, `USERNAME`, and `PASSWORD` constants to match your local MySQL configuration.
+
+## 📦 Deployment Instructions
+
+### Option 1: Running via Eclipse (Development)
+1. Right-click the project -> **Run As** -> **Run on Server**.
+2. Select **Apache Tomcat v11.0**.
+3. Finish to launch the application.
+
+### Option 2: Deploying to Production (.WAR file)
+1. **Generate WAR**: 
+   - Right-click the project -> **Export** -> **WAR file**.
+   - Select a destination (e.g., `ocean_view_resort.war`).
+2. **Deploy to Tomcat**:
+   - Copy the generated `.war` file.
+   - Navigate to your Tomcat installation's `webapps/` directory.
+   - Paste the `.war` file there.
+   - Start/Restart Tomcat: `bin/startup.sh` (Linux/macOS) or `bin/startup.bat` (Windows).
+3. **Access**: Navigate to `http://your-server-ip:8080/ocean_view_resort`.
+
+## 🧪 Automated Testing
+
+The project includes a JUnit 5 test suite to ensure system reliability and data integrity.
+
+### Running Tests in Eclipse
+1. Navigate to `src/main/java/testing/`.
+2. Right-click on a test file (e.g., `UserTest.java`) or the `testing` package.
+3. Select **Run As** -> **JUnit Test**.
+4. View results in the JUnit window.
+
+### Running Tests via Terminal (Maven)
+If using Maven, run the following command from the project root:
+```bash
+mvn test
+```
+
+---
 ## 🤝 Contributing
 
 Contributions are welcome! If you have suggestions for new features or improvements, please feel free to:
